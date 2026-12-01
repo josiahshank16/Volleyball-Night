@@ -435,8 +435,8 @@
 .tv-order-card .tv-schedule-row strong{display:none}
 .tv-previous{flex-shrink:0;max-height:none;padding:.15em 0}.tv-previous small{font-size:.45em}.tv-previous-results{font-size:.6em;line-height:1.2;overflow:visible}
 .tv-up-next small{font-size:.4em}.tv-up-next strong{font-size:1.3em;line-height:1.1}
-.tv-checkin-heading h2{font-size:1.1em}.tv-checkin-heading>strong{font-size:.7em}.tv-checkin .eyebrow{font-size:.4em}.tv-checkin>p{font-size:.8em}
-.tv-checkin-names>div{font-size:1em;line-height:1.1;padding:.2em}
+.tv-checkin{font-size:24px}.tv-checkin-heading h2{font-size:clamp(24px,4vmin,56px)}.tv-checkin-heading>strong{font-size:clamp(18px,3vmin,36px)}.tv-checkin .eyebrow{font-size:clamp(12px,1.6vmin,20px)}.tv-checkin>p{font-size:clamp(18px,2.5vmin,28px)}
+.tv-checkin-names>div{font-size:min(clamp(16px,2.8vmin,40px),calc(48vh / var(--checkin-rows)));line-height:1.1;padding:.2em}
 
 /* Equal side columns keep the scoreboard at the screen's horizontal center. */
 @media(min-aspect-ratio:4/5){.tv-live-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr) minmax(0,.85fr)}}
