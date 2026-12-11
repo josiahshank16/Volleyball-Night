@@ -13,6 +13,8 @@ jobs:
       - run: npm install
       - run: node scripts/test-player-groups.mjs
       - run: node scripts/test-organizer-flow.mjs
+      - run: node scripts/test-roku-protocol.mjs
+      - run: node scripts/test-roku-publisher.mjs
       - run: npm run build
       - name: Summarize npm security advisories (informational)
         shell: bash

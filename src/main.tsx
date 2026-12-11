@@ -24,6 +24,7 @@ import {HowItWorks} from './HowItWorks';
 import {toPublicTV,type PublicTVData} from './publicViews';
 import {DndContext,PointerSensor,KeyboardSensor,pointerWithin,rectIntersection,useSensor,useSensors,type DragEndEvent} from '@dnd-kit/core';
 import {DragPlayer,DropTeam} from './DragTeams';
+import {RokuSetup,useRokuDisplay} from './RokuDisplay';
 import './style.css';
 type Page='home'|'checkin'|'setup'|'players'|'relationships';
 const organizerTitles:Record<Page,string>={home:'Organizer',checkin:'Check-in',setup:'Setup',players:'Players',relationships:'Buddies and Rivals'};
@@ -31,6 +32,8 @@ const copy=<T,>(x:T):T=>structuredClone(x);
 const byName=(a:Player,b:Player)=>a.name.localeCompare(b.name);
 function App({stateHook=useCloudState,protectedMode=false}:{stateHook?:typeof useCloudState;protectedMode?:boolean}){
  const {state,apply,mode:cloudMode,status:cloudStatus,error:cloudError,retryCloud,createCloud,missing}=stateHook();
+ const rokuMode=new URLSearchParams(location.search).get('mode');
+ const roku=useRokuDisplay(state,cloudStatus,rokuMode==='organizer'||rokuMode==='scorekeeper'||(!protectedMode&&rokuMode==='kiosk'));
  const [page,setPage]=useState<Page>('home');const [organizer]=useState(new URLSearchParams(location.search).get('mode')==='organizer');
  const [search,setSearch]=useState('');const [editing,setEditing]=useState<Player|null>(null);const [creating,setCreating]=useState(false);
  const [selectedConfig,setSelectedConfig]=useState('');const [swap,setSwap]=useState<{team:number;id:string}|null>(null);
@@ -129,7 +132,7 @@ function App({stateHook=useCloudState,protectedMode=false}:{stateHook?:typeof us
  const openScorekeeper=()=>openWithPin('scorekeeper','open Scorekeeper');
  const viewDisplay=new URLSearchParams(location.search).get('mode')==='tv'||new URLSearchParams(location.search).has('display')||new URLSearchParams(location.search).has('publicTv');
  if(viewDisplay)return <><Display data={toPublicTV({...state,publicTVEnabled:true})}/><CloudHealth mode={cloudMode} status={cloudStatus} error={cloudError}/></>;
- if(new URLSearchParams(location.search).get('mode')==='scorekeeper'||new URLSearchParams(location.search).has('scorekeeper'))return <><ModeSwitch floating/><Scorekeeper state={state} update={update}/><CloudHealth mode={cloudMode} status={cloudStatus} error={cloudError}/></>;
+ if(new URLSearchParams(location.search).get('mode')==='scorekeeper'||new URLSearchParams(location.search).has('scorekeeper'))return <><ModeSwitch floating/><Scorekeeper state={state} update={update}/>{roku.config&&<p className="roku-health" role="status">Roku display: {roku.status}</p>}<CloudHealth mode={cloudMode} status={cloudStatus} error={cloudError}/></>;
  if(!organizer)return <>
   <KioskCheckin players={players} here={here} search={search} setSearch={setSearch} matches={searchMatches} showAllPlayers={showAllPlayers} setShowAllPlayers={setShowAllPlayers} message={message}
     teamsReady={state.session.confirmed.length} onToggleAttendance={toggleAttendance} onCreatePlayer={()=>{setEditing(null);setCreating(true)}} onOpenDisplay={openDisplay} onOpenScorekeeper={openScorekeeper} onEnterOrganizer={()=>openWithPin('organizer','open Organizer')} onSwitchMode={()=>goMode('home')}/>
@@ -162,6 +165,7 @@ function App({stateHook=useCloudState,protectedMode=false}:{stateHook?:typeof us
  <div className="setup-add-game"><h3>Add a matchup</h3><div className="setup-fields"><div className="field"><label htmlFor="matchup-first">First team</label><select id="matchup-first" disabled={!state.session.confirmed.length||!!state.session.draft.length} value={state.session.confirmed.length?newGameA:''} onChange={e=>setNewGameA(+e.target.value)}>{!state.session.confirmed.length&&<option value="">Confirm teams first</option>}{state.session.confirmed.map((t,i)=><option key={t.id} value={i}>{t.name}</option>)}</select></div><div className="field"><label htmlFor="matchup-second">Second team</label><select id="matchup-second" disabled={!state.session.confirmed.length||!!state.session.draft.length} value={state.session.confirmed.length?newGameB:''} onChange={e=>setNewGameB(+e.target.value)}>{!state.session.confirmed.length&&<option value="">Confirm teams first</option>}{state.session.confirmed.map((t,i)=><option key={t.id} value={i}>{t.name}</option>)}</select></div></div><button className="btn secondary" disabled={!!state.session.draft.length||newGameA===newGameB||!state.session.confirmed[newGameA]||!state.session.confirmed[newGameB]} onClick={addGame}><Plus size={16}/> Add game to end</button></div></section>
  <section className="setup-ready"><div><div className="eyebrow">READY TO PLAY</div><h2>{state.session.games.length?'Your game order is ready':'Finish the steps above'}</h2><p>Use Scorekeeper to run the game and TV display to show the teams and scores.</p></div><button className="btn primary" disabled={!state.session.games.length||!!state.session.draft.length} onClick={()=>goMode('home')}>Continue to modes <ArrowRight size={17}/></button></section>
  </div>}
+    {page==='setup'&&<RokuSetup status={roku.status}/>}
     {page==='relationships'&&<RelationshipSettings state={state} update={update}/>}
  </main>
  {(creating||editing)&&<PlayerModal player={editing} onClose={()=>{setCreating(false);setEditing(null)}} onSave={upsertPlayer}/>}

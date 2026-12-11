@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ScoreboardScene" extends="Scene">
+ <interface><field id="launchArgs" type="assocarray" onChange="onLaunch" /></interface>
+ <script type="text/brightscript" uri="pkg:/source/Protocol.brs" />
+ <script type="text/brightscript" uri="ScoreboardScene.brs" />
+ <children>
+  <Group id="content" />
+  <Label id="connection" translation="[48,1030]" width="1824" height="36" font="font:SmallSystemFont" color="0x80DDE1FF" />
+  <Timer id="health" duration="1" repeat="true" />
+ </children>
+</component>

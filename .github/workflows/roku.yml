@@ -1,0 +1,23 @@
+name: Roku developer package
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  roku:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix roku
+      - run: npm run check --prefix roku
+      - run: npm test --prefix roku
+      - run: python3 roku/package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Volleyball-Night-Roku
+          path: roku/out/Volleyball-Night-Roku.zip
+          retention-days: 90
