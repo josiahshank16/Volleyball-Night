@@ -1,0 +1,22 @@
+name: Check provided Roku TV webpage
+on:
+  push:
+    paths:
+      - '.github/workflows/roku-tv-link-check.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tv-renderer
+      - run: npx playwright install --with-deps chromium
+        working-directory: tv-renderer
+      - name: Measure the provided group TV URL without changing game data
+        env:
+          PAGE_URL: https://vn-pintest-sb5kab.web.app/?mode=tv
+        run: node tv-renderer/benchmark.mjs
