@@ -28,7 +28,7 @@ Set these through the host's secret/environment settings:
 | `READY_SELECTOR` | `.tv` for the existing volleyball website |
 | `RELOAD_SECONDS` | `300` initially; refreshes the browser to load new website deployments |
 
-The renderer opens the URL once and preserves its browser session between captures. It refreshes the page every five minutes by default so new website code loads without changing the Roku package. Restart the renderer to load a deployment immediately. The display URL must work without an interactive login prompt. Do not supply an organizer URL.
+The renderer opens the URL once and preserves its browser session between captures. It refreshes the page every five minutes by default so new website code loads without changing the Roku package. Restart the renderer to load a deployment immediately. The display URL must work without an interactive login prompt. Do not supply an organizer URL or the central launchpad URL; `https://volleyball-night.web.app/?mode=tv` now opens the launchpad, not a group TV display.
 
 For local development, install with `npm ci`, then `npx playwright install --with-deps chromium`. Use a private `.env` file or environment settings and run `node --env-file=.env server.mjs`. `CHROMIUM_PATH` can select an already installed browser. `ALLOW_HTTP_SOURCE=1` is only for trusted local test pages; production source URLs default to HTTPS.
 
@@ -77,3 +77,9 @@ Official API references:
 - https://developer.roku.com/dev/docs/roscreen
 - https://developer.roku.com/dev/docs/ifscreen
 - https://developer.roku.com/dev/docs/ifurltransfer
+
+## Recorded prototype check
+
+The first CI browser integration run captured a changing local test page at **3.97 frames/second**, with **21 ms** average capture time and **32,435 bytes** average JPEG size at 1280×720, quality 80. This was approximately 2.5 seconds of warm captures. It is not a measurement of the actual group TV page, Roku downloads/decoding, production hosting, or end-to-end score latency. The native viewer compiled and its protocol tests passed.
+
+The attempted central-site TV benchmark did not find `.tv`, correctly rejecting the launchpad instead of capturing it as a scoreboard. Testing the actual group page requires its exact TV URL. CI optionally runs that benchmark when repository variable `ROKU_TV_PAGE_URL` is set; otherwise it skips only that optional live-site check. Browser fixture tests and native checks always run.

@@ -32,8 +32,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: tv-renderer
       - run: npm test --prefix tv-renderer
-      - name: Measure the existing TV website (read only)
-        continue-on-error: true
+      - name: Measure the configured group TV website (read only)
+        if: ${{ vars.ROKU_TV_PAGE_URL != '' }}
         env:
-          PAGE_URL: https://volleyball-night.web.app/?mode=tv
+          PAGE_URL: ${{ vars.ROKU_TV_PAGE_URL }}
         run: node tv-renderer/benchmark.mjs
