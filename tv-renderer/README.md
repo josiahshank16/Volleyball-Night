@@ -83,3 +83,9 @@ Official API references:
 The first CI browser integration run captured a changing local test page at **3.97 frames/second**, with **21 ms** average capture time and **32,435 bytes** average JPEG size at 1280×720, quality 80. This was approximately 2.5 seconds of warm captures. It is not a measurement of the actual group TV page, Roku downloads/decoding, production hosting, or end-to-end score latency. The native viewer compiled and its protocol tests passed.
 
 The attempted central-site TV benchmark did not find `.tv`, correctly rejecting the launchpad instead of capturing it as a scoreboard. Testing the actual group page requires its exact TV URL. CI optionally runs that benchmark when repository variable `ROKU_TV_PAGE_URL` is set; otherwise it skips only that optional live-site check. Browser fixture tests and native checks always run.
+
+## Provided group TV page check
+
+The provided group TV URL was tested with a persistent Chromium browser at 1280×720, JPEG quality 80. Across 40 captures (about ten seconds), the renderer achieved **3.96 frames/second**, **23 ms** average screenshot time and **104,586 bytes** average JPEG size, with one browser session and no restart. The page was also independently observed loading its teams, scores and schedule. This verifies rendering/capture of the actual group page, not the Roku's download/decode rate or total score-to-screen latency. No game data was changed, no permanent renderer host was deployed, and no store submission was made.
+
+At the configured four image downloads/second, this frame size would imply roughly **1.51 GB/hour per TV** in JPEG payload alone (decimal GB, excluding HTTP/TLS overhead). Actual usage depends on the scene and achieved client rate. Hosting bandwidth therefore needs consideration before choosing a plan.
