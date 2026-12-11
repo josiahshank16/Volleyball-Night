@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "date": "2026-12-10",
+  "checkedInNames": [
+    "Alex Smith",
+    "Jamie P",
+    "Morgan Jones",
+    "Taylor L"
+  ],
+  "teams": [
+    {
+      "id": "t1",
+      "name": "Team 1",
+      "players": [
+        "Alex Smith",
+        "Jamie P",
+        "Chris A",
+        "Jordan B",
+        "Sam K",
+        "Taylor L"
+      ],
+      "subs": 0
+    },
+    {
+      "id": "t2",
+      "name": "Team 2",
+      "players": [
+        "Morgan Jones",
+        "Casey W",
+        "Riley T",
+        "Quinn S",
+        "Cameron F",
+        "Avery H"
+      ],
+      "subs": 0
+    }
+  ],
+  "games": [
+    {
+      "id": "g1",
+      "a": 0,
+      "b": 1,
+      "scoreA": 24,
+      "scoreB": 23,
+      "target": 25,
+      "finished": false,
+      "sidesSwapped": false
+    },
+    {
+      "id": "g2",
+      "a": 0,
+      "b": 1,
+      "scoreA": 0,
+      "scoreB": 0,
+      "target": 25,
+      "finished": false,
+      "sidesSwapped": false
+    }
+  ],
+  "currentGame": 0,
+  "scoreTarget": 25
+}

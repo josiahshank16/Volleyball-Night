@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LiveFeed" extends="Task">
+ <interface>
+  <field id="url" type="string" />
+  <field id="frame" type="assocarray" alwaysNotify="true" />
+  <field id="status" type="string" alwaysNotify="true" />
+ </interface>
+ <script type="text/brightscript" uri="pkg:/source/Protocol.brs" />
+ <script type="text/brightscript" uri="LiveFeed.brs" />
+</component>

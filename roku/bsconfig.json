@@ -1,0 +1,6 @@
+{
+  "rootDir": ".",
+  "files": ["manifest", "config.json", "sample-display.json", "source/**/*", "components/**/*"],
+  "createPackage": false,
+  "copyToStaging": false
+}

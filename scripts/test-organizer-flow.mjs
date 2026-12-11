@@ -25,6 +25,7 @@ async function fixture(page){
  const connectedGroupName='Test volleyball group',activeGroup=null,location={search:'?mode=organizer'};
  const modeHref=mode=>'/?mode='+mode,goMode=()=>{},askForUiPin=()=>{throw Error('Unexpected PIN prompt')};
  const useCloudState=()=>{throw Error('The fixture must inject its isolated state')};
+ const useRokuDisplay=()=>({status:"Not configured"}),RokuSetup=Empty;
  const PlayerModal=Empty,Scorekeeper=Empty,CloudHealth=Empty,KioskCheckin=Empty,Display=Empty,RelationshipSettings=Empty;
  ${constants}\n${declaration('Stat')}\n${modeSwitch}\n${app}\nexport {App,ModeSwitch};`));
 }
