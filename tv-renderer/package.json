@@ -1,0 +1,8 @@
+{
+ "name":"volleyball-tv-web-renderer",
+ "private":true,
+ "type":"module",
+ "scripts":{"start":"node server.mjs","test":"node --test test/*.test.mjs"},
+ "dependencies":{"playwright":"1.64.1"},
+ "engines":{"node":">=22"}
+}

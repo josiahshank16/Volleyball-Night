@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ConnectionScene" extends="Scene">
+ <interface>
+  <field id="initialUrl" type="string" />
+  <field id="imageUrl" type="string" alwaysNotify="true" />
+  <field id="allowHttp" type="boolean" />
+ </interface>
+ <script type="text/brightscript" uri="pkg:/source/Protocol.brs" />
+ <script type="text/brightscript" uri="ConnectionScene.brs" />
+ <children>
+  <Label translation="[60,70]" width="1160" height="80" text="Volleyball Night • Website Display" font="font:LargeBoldSystemFont" />
+  <Label translation="[60,190]" width="1160" height="220" wrap="true" text="Connect to the screenshot feed from your cloud renderer. The Roku will show your actual TV webpage. Press OK to enter the image URL." />
+  <Timer id="open" duration="0.1" />
+ </children>
+</component>

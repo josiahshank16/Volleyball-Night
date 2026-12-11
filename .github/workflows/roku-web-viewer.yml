@@ -1,0 +1,39 @@
+name: Roku website screenshot prototype
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix roku-web-viewer
+      - run: npm run check --prefix roku-web-viewer
+      - run: npm test --prefix roku-web-viewer
+      - run: python3 roku-web-viewer/package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Volleyball-Website-Roku
+          path: roku-web-viewer/out/Volleyball-Website-Roku.zip
+          retention-days: 90
+  renderer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tv-renderer
+      - run: npx playwright install --with-deps chromium
+        working-directory: tv-renderer
+      - run: npm test --prefix tv-renderer
+      - name: Measure the existing TV website (read only)
+        continue-on-error: true
+        env:
+          PAGE_URL: https://volleyball-night.web.app/?mode=tv
+        run: node tv-renderer/benchmark.mjs
